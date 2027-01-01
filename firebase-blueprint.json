@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "Personal workspace preferences and non-PII productivity metrics for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this preference document.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in the workspace greeting.",
+          "maxLength": 80,
+          "minLength": 0
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Selected visual theme."
+        },
+        "soundEnabled": {
+          "type": "boolean",
+          "description": "Whether subtle Web Audio interaction sounds are enabled."
+        },
+        "dailyFocusGoalMinutes": {
+          "type": "integer",
+          "description": "Target daily focused minutes (15 to 600)."
+        },
+        "defaultPomodoroMinutes": {
+          "type": "integer",
+          "description": "Default focus session length in minutes (5 to 120)."
+        },
+        "sampleSeeded": {
+          "type": "boolean",
+          "description": "Sentinel flag indicating whether the user has explicitly seeded sample tasks."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last preference update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "theme",
+        "soundEnabled",
+        "dailyFocusGoalMinutes",
+        "defaultPomodoroMinutes",
+        "sampleSeeded",
+        "updatedAt"
+      ]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "An Eisenhower matrix task with continuous importance/urgency levels, scoring dimensions, and bounded subtasks.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the task owner.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise task title.",
+          "maxLength": 140,
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed task notes.",
+          "maxLength": 1500,
+          "minLength": 0
+        },
+        "importance": {
+          "type": "integer",
+          "description": "Importance coordinate level from 1 (low) to 10 (critical)."
+        },
+        "urgency": {
+          "type": "integer",
+          "description": "Urgency coordinate level from 1 (no rush) to 10 (immediate)."
+        },
+        "quadrant": {
+          "type": "string",
+          "enum": ["Q1", "Q2", "Q3", "Q4"],
+          "description": "Derived Eisenhower quadrant."
+        },
+        "impact": {
+          "type": "integer",
+          "description": "Expected outcome impact from 1 to 5."
+        },
+        "effort": {
+          "type": "integer",
+          "description": "Required execution effort from 1 to 5."
+        },
+        "energyLevel": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "Cognitive energy required for the task."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["work", "study", "personal", "health", "finance", "project"],
+          "description": "Life or work category context."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated completion duration in minutes (5 to 480)."
+        },
+        "focusedMinutes": {
+          "type": "integer",
+          "description": "Accumulated focused Pomodoro minutes (0 to 10000)."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Optional target date in YYYY-MM-DD format or empty string.",
+          "maxLength": 32,
+          "minLength": 0
+        },
+        "delegateTo": {
+          "type": "string",
+          "description": "Optional person or role delegated to (primarily Q3).",
+          "maxLength": 80,
+          "minLength": 0
+        },
+        "recurrence": {
+          "type": "string",
+          "enum": ["none", "daily", "weekly", "monthly"],
+          "description": "Optional recurrence cadence."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 8 short text tags."
+        },
+        "subtasks": {
+          "type": "array",
+          "description": "Bounded list of up to 20 checklist items ({id, title, done})."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "archived"],
+          "description": "Current lifecycle status."
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Optional ISO timestamp string when marked completed, or empty string.",
+          "maxLength": 40,
+          "minLength": 0
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "importance",
+        "urgency",
+        "quadrant",
+        "impact",
+        "effort",
+        "energyLevel",
+        "category",
+        "estimatedMinutes",
+        "focusedMinutes",
+        "dueDate",
+        "delegateTo",
+        "recurrence",
+        "tags",
+        "subtasks",
+        "status",
+        "completedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed Pomodoro or deep focus session record linked to a user task.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the session owner.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taskId": {
+          "type": "string",
+          "description": "Referenced task document ID.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taskTitle": {
+          "type": "string",
+          "description": "Snapshot title of the focused task.",
+          "maxLength": 140,
+          "minLength": 1
+        },
+        "quadrant": {
+          "type": "string",
+          "enum": ["Q1", "Q2", "Q3", "Q4"],
+          "description": "Quadrant of the task during the session."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Elapsed focus minutes recorded (1 to 240)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date in YYYY-MM-DD format.",
+          "maxLength": 16,
+          "minLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session ended."
+        }
+      },
+      "required": [
+        "ownerId",
+        "taskId",
+        "taskTitle",
+        "quadrant",
+        "durationMinutes",
+        "dateKey",
+        "completedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "Per-user workspace preferences and non-PII productivity settings."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Personal Eisenhower matrix tasks queried strictly by ownerId."
+    },
+    "/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Deep focus session logs for personal time analytics queried strictly by ownerId."
+    }
+  }
+}

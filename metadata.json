@@ -1,0 +1,6 @@
+{
+  "name": "TâmĐiểm — Ma trận Eisenhower",
+  "description": "Ứng dụng quản lý công việc trực quan theo ma trận Eisenhower đa cấp độ với bản đồ tọa độ 10×10, xem trước trực tiếp khi thêm việc, chế độ tập trung Pomodoro và phân tích thời gian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
